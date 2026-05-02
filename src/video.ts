@@ -1,8 +1,8 @@
 const BASE = "https://console.gmicloud.ai/api/v1/ie/requestqueue/apikey"
 
 async function pollForVideo(requestId: string): Promise<string> {
-  const maxAttempts = 30
-  const delayMs = 2000
+  const maxAttempts = 40
+  const delayMs = 3000
 
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     await new Promise<void>((resolve) => setTimeout(resolve, delayMs))
@@ -20,8 +20,8 @@ async function pollForVideo(requestId: string): Promise<string> {
 
     const data = await response.json()
 
-    if (data.status === "completed" || data.status === "succeeded") {
-      return (data.output?.video_url ?? data.video_url ?? data.result?.video_url) as string
+    if (data.status === "success") {
+      return data.outcome.media_urls[0].url as string
     }
 
     if (data.status === "failed") {
@@ -29,7 +29,7 @@ async function pollForVideo(requestId: string): Promise<string> {
     }
   }
 
-  throw new Error("Video generation timeout after 60s")
+  throw new Error("Video generation timeout after 120s")
 }
 
 export async function generateVideo(prompt: string): Promise<string> {
