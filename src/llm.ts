@@ -13,7 +13,7 @@ export async function chat(messages: Message[]): Promise<string> {
       Authorization: `Bearer ${process.env.GMI_API_KEY}`,
     },
     body: JSON.stringify({
-      model: "zai-org/GLM-4.7-Flash",
+      model: "deepseek-ai/DeepSeek-V3.2",
       messages,
       max_tokens: 300,
       temperature: 0.8,
