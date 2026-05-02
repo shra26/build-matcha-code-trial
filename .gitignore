@@ -5,3 +5,4 @@ memory.db
 *.db
 .env.example
 CLAUDE.md
+echoes.log

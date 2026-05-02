@@ -43,11 +43,11 @@ export async function generateVideo(prompt: string): Promise<string> {
       model: "pixverse-v5.6-t2v",
       payload: {
         prompt,
-        negative_prompt: "blurry, low quality, distorted",
+        negative_prompt: "blurry, low quality, distorted, disgusting, gross, disturbing, dark, violent, scary, ugly, unsettling",
         duration: "5",
         aspect_ratio: "16:9",
         quality: "1080p",
-        style: "none",
+        style: "anime",
         thinking_type: "auto",
         generate_audio_switch: true,
         generate_multi_clip_switch: false,
