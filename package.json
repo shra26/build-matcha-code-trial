@@ -7,8 +7,7 @@
     "seed": "bun run src/seed.ts"
   },
   "dependencies": {
-    "@hydradb/sdk": "latest",
-    "photon-spectrum": "latest"
+    "spectrum-ts": "latest"
   },
   "devDependencies": {
     "@types/bun": "latest",

@@ -4,3 +4,4 @@ dist/
 memory.db
 *.db
 .env.example
+CLAUDE.md
