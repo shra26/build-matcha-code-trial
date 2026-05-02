@@ -7,6 +7,7 @@
     "seed": "bun run src/seed.ts"
   },
   "dependencies": {
+    "@hydra_db/node": "^0.1.2",
     "spectrum-ts": "latest"
   },
   "devDependencies": {

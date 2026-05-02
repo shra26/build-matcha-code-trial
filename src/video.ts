@@ -44,7 +44,7 @@ export async function generateVideo(prompt: string): Promise<string> {
       payload: {
         prompt,
         negative_prompt: "blurry, low quality, distorted",
-        duration: "2",
+        duration: "5",
         aspect_ratio: "16:9",
         quality: "1080p",
         style: "none",

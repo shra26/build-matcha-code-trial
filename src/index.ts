@@ -1,7 +1,7 @@
 import { Spectrum } from "spectrum-ts"
 import { imessage } from "spectrum-ts/providers/imessage"
 import { chat, type Message } from "./llm"
-import { remember, recall } from "./memory-fallback"
+import { remember, recall } from "./memory"
 import { generateVideo } from "./video"
 import { shouldSendVideo, hoursSince } from "./decisionEngine"
 import { ECHOES_SYSTEM_PROMPT } from "./prompts"
@@ -36,8 +36,8 @@ for await (const [space, message] of app.messages) {
   const reply = await chat(messages)
   await space.send(reply)
 
-  await remember(userId, { type: "user_message", content: userText, timestamp: Date.now() })
-  await remember(userId, { type: "assistant_message", content: reply, timestamp: Date.now() })
+  remember(userId, { type: "user_message", content: userText, timestamp: Date.now() }).catch(e => console.error("memory error:", e.message))
+  remember(userId, { type: "assistant_message", content: reply, timestamp: Date.now() }).catch(e => console.error("memory error:", e.message))
 
   const videoEvents = context.filter(e => e.type === "video_sent")
   const lastVideoTs = videoEvents.length > 0 ? Math.max(...videoEvents.map(e => e.timestamp)) : 0
