@@ -8,7 +8,6 @@ import { ECHOES_SYSTEM_PROMPT } from "./prompts"
 import { log } from "./logger"
 import type { EchoEvent } from "./types"
 
-// In-memory buffer for recent turns (bridges HydraDB ingestion delay)
 const recentTurns = new Map<string, Array<{ role: "user" | "assistant"; content: string }>>()
 const MAX_RECENT = 6
 
@@ -39,17 +38,19 @@ for await (const [space, message] of app.messages) {
 
   log.info(`MSG from ${userId}: ${userText}`)
 
-  // Semantic recall from HydraDB (older, indexed memories)
   const context: EchoEvent[] = await recall(userId, userText, 8)
 
-  // Filter to facts/signals only for the memory summary (not raw turns)
   const memoryFacts = context
-    .filter(e => e.type === "extracted_fact" || e.type === "emotional_signal" || e.type === "user_message")
+    .filter(e => e.type === "extracted_fact" || e.type === "emotional_signal")
     .slice(0, 5)
     .map(e => e.content)
     .join(". ")
 
-  // Build messages: system + long-term memory summary + recent turns + current message
+  const olderTurns = context
+    .filter(e => e.type === "user_message" || e.type === "assistant_message")
+    .slice(0, 6)
+    .reverse()
+
   const messages: Message[] = [
     { role: "system", content: ECHOES_SYSTEM_PROMPT },
   ]
@@ -61,7 +62,10 @@ for await (const [space, message] of app.messages) {
     })
   }
 
-  // Inject recent in-memory turns as real conversation history
+  for (const turn of olderTurns) {
+    messages.push({ role: turn.type === "user_message" ? "user" : "assistant", content: turn.content })
+  }
+
   for (const turn of getRecent(userId)) {
     messages.push({ role: turn.role, content: turn.content })
   }
@@ -82,11 +86,9 @@ for await (const [space, message] of app.messages) {
 
   log.reply(userId, reply)
 
-  // Update in-memory buffer immediately (no ingestion delay)
   addRecent(userId, "user", userText)
   addRecent(userId, "assistant", reply)
 
-  // Async persist to HydraDB
   remember(userId, { type: "user_message", content: userText, timestamp: Date.now() }).catch(e => log.error(`memory: ${e.message}`))
   remember(userId, { type: "assistant_message", content: reply, timestamp: Date.now() }).catch(e => log.error(`memory: ${e.message}`))
 
