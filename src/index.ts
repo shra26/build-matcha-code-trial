@@ -70,7 +70,14 @@ for await (const [space, message] of app.messages) {
 
   log.prompt(userId, messages)
 
-  const reply = await chat(messages)
+  const scorePromise = chat([
+    { role: "system", content: "Score this message for emotional weight 0-10. Reply with ONLY a single integer, nothing else." },
+    { role: "user", content: userText },
+  ], 5)
+
+  const [reply, scoreReply] = await Promise.all([chat(messages), scorePromise])
+  const preComputedScore = parseInt(scoreReply.trim(), 10)
+
   await space.send(reply)
 
   log.reply(userId, reply)
@@ -87,7 +94,7 @@ for await (const [space, message] of app.messages) {
   const lastVideoTs = videoEvents.length > 0 ? Math.max(...videoEvents.map(e => e.timestamp)) : 0
   const hoursSinceVideo = lastVideoTs > 0 ? hoursSince(lastVideoTs) : 999
 
-  shouldSendVideo(userText, context, hoursSinceVideo, reply)
+  shouldSendVideo(userText, context, hoursSinceVideo, reply, isNaN(preComputedScore) ? undefined : preComputedScore)
     .then(async (decision) => {
       if (!decision.send || !decision.prompt) return
       log.video(userId, decision.prompt)

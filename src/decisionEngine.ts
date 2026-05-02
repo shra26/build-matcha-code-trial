@@ -10,23 +10,29 @@ export async function shouldSendVideo(
   context: EchoEvent[],
   hoursSinceLastVideo: number,
   botReply?: string,
+  preComputedScore?: number,
 ): Promise<{ send: boolean; prompt?: string }> {
   const explicitRequest = /\b(send|make|generate|create|show)\b.{0,20}\bvideo\b|\bvideo\b.{0,20}\bplease\b/i.test(message)
     || /\bi (want|need|would love).{0,20}\bvideo\b/i.test(message)
 
   if (!explicitRequest) {
-    const scoreReply = await chat([
-      {
-        role: "system",
-        content: "Score this message for emotional weight 0-10. Reply with ONLY a single integer, nothing else.",
-      },
-      {
-        role: "user",
-        content: message,
-      },
-    ])
+    let score: number
+    if (preComputedScore !== undefined) {
+      score = preComputedScore
+    } else {
+      const scoreReply = await chat([
+        {
+          role: "system",
+          content: "Score this message for emotional weight 0-10. Reply with ONLY a single integer, nothing else.",
+        },
+        {
+          role: "user",
+          content: message,
+        },
+      ], 5)
+      score = parseInt(scoreReply.trim(), 10)
+    }
 
-    const score = parseInt(scoreReply.trim(), 10)
     if (isNaN(score)) return { send: false }
 
     const threshold = hoursSinceLastVideo > 72 ? 5 : 8

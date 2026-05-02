@@ -5,7 +5,7 @@ export interface Message {
   content: string
 }
 
-export async function chat(messages: Message[]): Promise<string> {
+export async function chat(messages: Message[], maxTokens = 300): Promise<string> {
   const response = await fetch("https://api.gmi-serving.com/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -15,7 +15,7 @@ export async function chat(messages: Message[]): Promise<string> {
     body: JSON.stringify({
       model: "deepseek-ai/DeepSeek-V3.2",
       messages,
-      max_tokens: 300,
+      max_tokens: maxTokens,
       temperature: 0.8,
     }),
   })
