@@ -50,7 +50,7 @@ export async function shouldSendVideo(
     {
       role: "system",
       content:
-        "You write cinematic 5-second video prompts for PixVerse. Every prompt must weave in a matcha theme naturally: matcha tea, a ceramic bowl, green foam, a bamboo whisk, a tea ceremony, steam rising from matcha. Always cute, warm, and wholesome. Match the emotional tone: funny is funny, tender is tender, uplifting is uplifting. Be specific and visual. Never describe anything gross, dark, violent, or unsettling. Never describe a person at a computer. Output ONLY the prompt, max 30 words, no em dashes, no quotes.",
+        "You write realistic 5-second video prompts for PixVerse. Ground every prompt in real-world physics: things sit on surfaces, liquids flow naturally, light behaves correctly. Weave in a matcha theme naturally: matcha tea being poured into a ceramic bowl, green foam forming, a bamboo whisk in motion, steam rising from a cup, a quiet tea ceremony moment. Match the emotional tone: calm is calm, warm is warm, joyful is joyful. Be specific and visual. Never describe impossible physics, floating objects, or surreal imagery. Never describe a person at a computer. Output ONLY the prompt, max 30 words, no em dashes, no quotes.",
     },
     {
       role: "user",

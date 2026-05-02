@@ -47,7 +47,7 @@ export async function generateVideo(prompt: string): Promise<string> {
         duration: "5",
         aspect_ratio: "16:9",
         quality: "1080p",
-        style: "anime",
+        style: "realistic",
         thinking_type: "auto",
         generate_audio_switch: true,
         generate_multi_clip_switch: false,
