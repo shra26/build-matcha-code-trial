@@ -9,7 +9,7 @@ function ts(): string {
 function write(line: string): void {
   const out = `[${ts()}] ${line}\n`
   process.stdout.write(out)
-  appendFileSync(LOG_FILE, out)
+  appendFileSync(LOG_FILE, out, { mode: 0o600 })
 }
 
 export const log = {
